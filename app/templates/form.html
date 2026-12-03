@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ titulo }}</h2>
+<form method="post" id="form-factura">
+<label>Número</label><input id="numero" name="numero" value="{{ f.numero or '' }}">
+<label>Cliente</label><input id="cliente" name="cliente" value="{{ f.cliente or '' }}">
+<label>Monto</label><input id="monto" name="monto" value="{{ f.monto if f.monto is not none else '' }}">
+<label>Estado</label><select id="estado" name="estado">{% for e in estados %}<option {{ 'selected' if f.estado==e }}>{{ e }}</option>{% endfor %}</select>
+<button id="btn-guardar" type="submit">Guardar</button> <a class="btn" href="{{ url_for('facturas') }}">Cancelar</a>
+</form>{% endblock %}

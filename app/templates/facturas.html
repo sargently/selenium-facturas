@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h2>Facturas</h2>
+<form method="get" style="display:flex;gap:8px;margin-bottom:14px">
+<input id="buscar" name="q" placeholder="Buscar por número o cliente" value="{{ q }}" style="margin:0">
+<button id="btn-buscar" type="submit">Buscar</button>
+<a id="btn-nueva" class="btn" href="{{ url_for('nueva') }}">+ Nueva</a></form>
+<table id="tabla-facturas"><thead><tr><th>Número</th><th>Cliente</th><th>Monto</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for f in facturas %}
+<tr data-numero="{{ f.numero }}"><td>{{ f.numero }}</td><td>{{ f.cliente }}</td><td>{{ '%.2f'|format(f.monto) }}</td><td>{{ f.estado }}</td>
+<td><a class="btn btn-editar" href="{{ url_for('editar', fid=f.id) }}">Editar</a>
+<form class="inline" method="post" action="{{ url_for('eliminar', fid=f.id) }}"><button class="danger btn-eliminar" type="submit">Eliminar</button></form></td></tr>
+{% else %}<tr><td colspan="5" id="sin-resultados">No hay facturas para mostrar.</td></tr>{% endfor %}
+</tbody></table>{% endblock %}
